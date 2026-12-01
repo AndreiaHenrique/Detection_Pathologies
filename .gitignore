@@ -37,3 +37,6 @@ _arquivo/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Documentação de trabalho e relatórios (ficam apenas localmente)
+docs/
