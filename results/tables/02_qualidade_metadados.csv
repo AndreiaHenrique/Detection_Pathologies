@@ -1,0 +1,7 @@
+﻿,Valores_ausentes,Percentagem,Tipo
+ID,0,0.0,int64
+Sex,0,0.0,string
+OS/OD,0,0.0,string
+Age,0,0.0,int64
+Disease,0,0.0,string
+Grupo,0,0.0,object

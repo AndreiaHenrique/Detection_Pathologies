@@ -1,0 +1,13 @@
+# H3 — Full multiclass on the 6 mm subset (OTHERS excluded)
+task:
+  name: h3_multiclass
+  description: "NORMAL / AMD / CNV / DR / CSC / RVO (6mm)"
+  subsets: ["6mm"]
+  class_names: ["NORMAL", "AMD", "CNV", "DR", "CSC", "RVO"]
+  label_map:
+    NORMAL: NORMAL
+    AMD: AMD
+    CNV: CNV
+    DR: DR
+    CSC: CSC
+    RVO: RVO

@@ -1,0 +1,13 @@
+study: hier_none
+trial: 11
+mean_val_macro_f1: 0.785554139901966
+params:
+  train.lr: 0.00019437398663035117
+  train.new_modules_lr_mult: 10
+  model.attention.dim: 128
+  model.dropout: 0.5132757526744537
+  train.weight_decay: 0.001007293661105476
+  train.label_smoothing: 0.19454011627546997
+  init: none
+n_complete: 14
+n_pruned: 11

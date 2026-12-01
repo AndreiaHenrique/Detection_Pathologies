@@ -1,0 +1,12 @@
+# H4b — NORMAL / AMD (+CNV) / DR (6mm). CNV is the neovascular form of AMD, so it is kept inside AMD
+# instead of being discarded; CSC and RVO (too few exams) are excluded.
+task:
+  name: h4b_amd_cnv
+  description: "NORMAL / AMD+CNV / DR (6mm)"
+  subsets: ["6mm"]
+  class_names: ["NORMAL", "AMD_CNV", "DR"]
+  label_map:
+    NORMAL: NORMAL
+    AMD: AMD_CNV
+    CNV: AMD_CNV
+    DR: DR

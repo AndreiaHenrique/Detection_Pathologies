@@ -1,0 +1,7 @@
+﻿Representacao,Entropia_3mm (min–max),Entropia_6mm (min–max),Imagens no intervalo comum,Niveis_distintos_mediana_3mm,Niveis_distintos_mediana_6mm
+OCT(FULL),6.25–7.38,6.06–7.46,491,241,239
+OCT(ILM_OPL),5.11–7.36,5.86–7.50,429,202,240
+OCT(OPL_BM),6.24–7.54,6.13–7.61,493,242,244
+OCTA(FULL),7.32–7.70,7.20–7.75,492,254,255
+OCTA(ILM_OPL),5.84–7.03,4.07–5.46,0,133,52
+OCTA(OPL_BM),5.30–6.83,4.08–5.33,2,121,44

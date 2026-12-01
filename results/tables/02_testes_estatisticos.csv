@@ -1,0 +1,9 @@
+﻿Teste,Variáveis,Estatística,gl,p,p_permutação,Efeito,Valor_efeito,% células esperado < 5,p_Holm,"Significativo (0,05)"
+Qui-quadrado,Categoria clínica × Grupo,155.958,6,4.248880820664727e-31,9.999000099990002e-05,V de Cramér,0.558,7.1,0.0004999500049995,Sim
+Qui-quadrado,Sexo × Grupo,9.479,1,0.002078425060315867,0.0025997400259974,V de Cramér,0.138,0.0,0.0077992200779922,Sim
+Qui-quadrado,Lateralidade × Grupo,4.092,1,0.04307995419323579,0.052894710528947106,V de Cramér,0.09,0.0,0.10578942105789421,Não
+Qui-quadrado,Sexo × Categoria clínica,25.937,6,0.00022873471201369575,0.00039996000399960006,V de Cramér,0.228,7.1,0.0015998400159984002,Sim
+Qui-quadrado,Lateralidade × Categoria clínica,3.414,6,0.7553965983752264,0.76002399760024,V de Cramér,0.083,7.1,0.76002399760024,Não
+Mann-Whitney,Idade: 6mm vs. 3mm,44920.5,,4.158733171359688e-21,,r rank-biserial,0.497,,2.911113219951781e-20,Sim
+Mann-Whitney,Idade (NORMAL): 6mm vs. 3mm,10210.0,,1.1585390477988811e-07,,r rank-biserial,0.402,,6.951234286793287e-07,Sim
+Kruskal-Wallis,Idade × Categoria clínica,142.418,6,3.0937167156148547e-28,,ε²,0.285,,2.4749733724918838e-27,Sim

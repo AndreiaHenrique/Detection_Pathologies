@@ -1,0 +1,78 @@
+# Base configuration shared by every experiment.
+# Merge order: base.yaml <- tasks/<task>.yaml <- models/<model>.yaml <- CLI overrides (-o key=value)
+
+data:
+  # Dataset root. null -> same rule as src/octa500/config.py:
+  #   env var OCTA500_DATASET, otherwise the OCTA-500 folder next to the project
+  #   (C:\Users\sofia\Desktop\OCTA-500).
+  root: null
+  # Image paths come from the validated manifest produced by notebook 04
+  # (one row per BMP, path relative to the dataset root).
+  manifest: "results/tables/dataset_OCTA500_organizado.csv"
+  # 10333 and 10388 (3mm, NORMAL) have identical images (results/tables/04_exames_duplicados.csv).
+  # 10388 is excluded so the duplicate pair can never be split between train and test.
+  exclude_ids: [10388]
+  image_size: 224          # default size of every modality (a modality can override it with `size`)
+  normalization: imagenet  # imagenet | zscore (per representation, statistics from the training fold only)
+  num_workers: 0           # 0 = images are cached in memory after the first epoch (best on Windows)
+  # Notebook 05: projections of OS and OD eyes are mirrored top-bottom. true -> OS projections are
+  # flipped vertically so every eye has the OD orientation.
+  align_os_to_od: true
+
+# Each modality produces a 3-channel image so ImageNet-pretrained backbones can be used.
+modalities:
+  octa_proj:
+    type: projection
+    channels: ["OCTA(FULL)", "OCTA(ILM_OPL)", "OCTA(OPL_BM)"]
+    flip: vertical         # augmentation flip (notebook 05: only top-bottom is anatomically plausible)
+    size: null             # null -> data.image_size (e.g. 384 keeps more capillary detail)
+  oct_proj:
+    type: projection
+    channels: ["OCT(FULL)", "OCT(ILM_OPL)", "OCT(OPL_BM)"]
+    flip: vertical
+    size: null
+  oct_bscan:
+    # 3 B-scans around the centre of the OCT volume stacked as channels
+    type: bscan
+    sequence: OCT          # OCT | OCTA
+    offsets: [-5, 0, 5]
+    flip: none             # no flip on B-scans (depth axis must keep its orientation)
+    crop: none             # none = whole 640-row B-scan resized | retina = window centred on the retina
+    crop_height: 400       # rows kept by the retina crop (6mm B-scans are 640 rows x 400 columns)
+  oct_bscan_stack:
+    # K B-scans spread over the volume; each uses slices (i-2, i, i+2) as its 3 channels.
+    # The model encodes each slice with the same encoder and averages the K slice features.
+    type: bscan_stack
+    sequence: OCT
+    n_slices: 7
+    span: [0.1, 0.9]       # fraction of the volume covered (avoids the edges)
+    neighbour_offset: 2
+    flip: none
+    crop: none
+    crop_height: 400
+
+cv:
+  n_folds: 5
+  val_fraction: 0.15       # inner validation split from each training fold (early stopping)
+  seed: 42
+
+train:
+  backbone: resnet18       # resnet18 | resnet34 | resnet50 | efficientnet_b0
+  pretrained: true
+  epochs: 40
+  batch_size: 16
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  class_weighted_loss: true
+  early_stopping_patience: 8
+  seed: 0                  # repeat runs with different seeds (cv.seed keeps the splits fixed)
+  amp: true                # mixed precision on GPU (less memory, faster)
+  accum_steps: 1           # gradient accumulation (effective batch = batch_size x accum_steps)
+  monitor: macro_f1
+  device: auto             # auto | cuda | cpu
+  augment: true
+
+output:
+  results_dir: "results/experiments"
+  splits_dir: "results/splits"
+  save_checkpoints: true

@@ -1,0 +1,29 @@
+# Task h4b_amd_cnv with the final preprocessing (chosen on H3). Protocol fixed BEFORE running (docs/04_TAREFA_H4.md):
+#  * 5 models x 5 seeds, same 5 stratified folds for every model.
+#  * Primary analysis: SEED ENSEMBLE (mean of the probabilities of the 5 seeds) of each model vs. oct_only,
+#    pooled out-of-fold macro-F1 with 95 % bootstrap CI of the paired difference (model − oct_only).
+#  * Single-seed results are reported too.
+name: h4b_amd_cnv
+task: h4b_amd_cnv
+seeds: [0, 1, 2, 3, 4]
+preprocessing: results/preproc_ablation/chosen_preprocessing.yaml
+
+models:
+  octa_only:
+    overrides: ["model.modalities=[octa_proj]"]
+  oct_only:
+    overrides: ["model.modalities=[oct_proj, oct_bscan_stack]"]
+  late_fusion:
+    overrides: ["model.modalities=[octa_proj, oct_proj, oct_bscan_stack]"]
+  hier_none:          # first architecture hypothesis, attention off
+    base_model: hierarchical
+    overrides: ["model.attention.slice_attention=false", "model.attention.cross_attention=false", "model.attention.modality_gate=false"]
+  hier_BCA:           # first architecture hypothesis, full attention (default hyperparameters)
+    base_model: hierarchical
+    overrides: []
+
+age_baseline: true
+reference: oct_only          # best unimodal model
+delta: model_minus_reference # Δ > 0 means the model is better than the reference
+ensemble: true
+bootstrap: 2000

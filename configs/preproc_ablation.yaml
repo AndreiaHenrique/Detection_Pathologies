@@ -1,0 +1,63 @@
+# Preprocessing ablation (task H3, late-fusion baseline).
+# Sequential one-factor-at-a-time design: each stage tests ONE factor; the winning option is carried to
+# the next stages. The decision rule is fixed here BEFORE running.
+task: h3_multiclass
+model: late_fusion
+seeds: [0, 1, 2]                 # every option: 5 folds x 3 seeds (same folds for all options)
+primary_metric: macro_f1
+
+decision_rule:
+  # The FIRST option of each stage is the default (simplest / current). Another option replaces it only if
+  # its mean macro-F1 (over folds and seeds) is higher by at least `min_gain`.
+  # Among several options above the threshold, the highest mean wins.
+  min_gain: 0.01
+
+# Starting point = the pilot's H3 late-fusion configuration (configs/base.yaml as it was in the pilot).
+base_overrides: []
+
+stages:
+  - name: 1_bscan_crop
+    question: "Should the OCT B-scans be cropped around the retina instead of squashing the full depth?"
+    options:
+      - name: full_depth
+        overrides: []
+      - name: retina_crop
+        overrides: ["modalities.oct_bscan.crop=retina", "modalities.oct_bscan_stack.crop=retina"]
+
+  - name: 2_oct_representation
+    question: "Which representation of the OCT modality? (OCTA projections are always used)"
+    options:
+      - name: B1_central_bscans          # 3 B-scans around the volume centre
+        overrides: []
+      - name: B2_oct_projections         # OCT en-face projections (FULL, ILM-OPL, OPL-BM)
+        overrides: ["model.modalities=[octa_proj, oct_proj]"]
+      - name: B3_spread_bscans           # 7 B-scans spread over the volume, shared encoder + mean
+        overrides: ["model.modalities=[octa_proj, oct_bscan_stack]", "train.batch_size=8", "train.accum_steps=2"]
+      - name: B4_projections_and_bscans  # B2 + B3 (three branches)
+        overrides: ["model.modalities=[octa_proj, oct_proj, oct_bscan_stack]", "train.batch_size=8", "train.accum_steps=2"]
+
+  - name: 3_projection_resolution
+    question: "Resolution of the en-face projections (native 400x400)?"
+    options:
+      - name: px224
+        overrides: []
+      - name: px384
+        overrides: ["modalities.octa_proj.size=384", "modalities.oct_proj.size=384"]
+
+  - name: 4_normalization
+    question: "Intensity normalisation?"
+    options:
+      - name: imagenet
+        overrides: []
+      - name: zscore_per_representation   # statistics from the training exams of each fold
+        overrides: ["data.normalization=zscore"]
+
+  - name: 5_laterality_and_flip
+    question: "OS/OD alignment vs. vertical-flip augmentation (they partly cancel each other)?"
+    options:
+      - name: align_no_flip               # default: consistent anatomy, no flip augmentation
+        overrides: ["modalities.octa_proj.flip=none", "modalities.oct_proj.flip=none"]
+      - name: no_align_vertical_flip      # laterality handled by augmentation instead
+        overrides: ["data.align_os_to_od=false"]
+      - name: align_and_vertical_flip     # configuration used in the pilot
+        overrides: []

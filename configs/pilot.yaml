@@ -1,0 +1,23 @@
+# Task-selection pilot study: which tasks/models to run and how to rank the tasks.
+# The criteria and weights MUST be fixed before looking at the results.
+tasks: [h1_binary, h2_grouped, h3_multiclass]
+models: [octa_only, oct_only, late_fusion]
+
+primary_metric: macro_f1
+
+decision_criteria:
+  # Each criterion is min-max normalised to [0, 1] across tasks before weighting.
+  multimodal_gain:      # F1(fusion) - max(F1(OCTA), F1(OCT)); higher is better
+    weight: 0.35
+  headroom:             # 1 - best F1; higher = more room to show the attention method's value
+    weight: 0.20
+  stability:            # - mean std of F1 across folds; lower std is better
+    weight: 0.20
+  min_class_support:    # smallest class size in the task; higher is better
+    weight: 0.15
+  clinical_relevance:   # expert score 1-5, filled in with the supervisors
+    weight: 0.10
+    scores:
+      h1_binary: 3
+      h2_grouped: 4
+      h3_multiclass: 5

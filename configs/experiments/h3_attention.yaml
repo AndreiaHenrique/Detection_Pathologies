@@ -1,0 +1,31 @@
+# Proposed method — cumulative ablation of the attention levels (task H3, final preprocessing).
+# Same 5 folds and 3 seeds as the baselines; baselines are re-used from results/h3_baselines (not retrained).
+name: h3_attention
+task: h3_multiclass
+seeds: [0, 1, 2]
+preprocessing: results/preproc_ablation/chosen_preprocessing.yaml
+
+models:
+  # --- baselines (re-used) ---
+  oct_only:     {from_experiment: configs/experiments/h3_baselines.yaml}
+  late_fusion:  {from_experiment: configs/experiments/h3_baselines.yaml}
+  # --- proposed model, attention levels added one at a time ---
+  hier_none:          # projected late fusion inside the same architecture (all attention off)
+    base_model: hierarchical
+    overrides: ["model.attention.slice_attention=false", "model.attention.cross_attention=false", "model.attention.modality_gate=false"]
+  hier_B:             # + attention over B-scans
+    base_model: hierarchical
+    overrides: ["model.attention.cross_attention=false", "model.attention.modality_gate=false"]
+  hier_BC:            # + cross-modal attention
+    base_model: hierarchical
+    overrides: ["model.attention.modality_gate=false"]
+  hier_BCA:           # + modality gate  = full proposed model
+    base_model: hierarchical
+    overrides: []
+  hier_A:             # modality gate only (isolates the contribution of A)
+    base_model: hierarchical
+    overrides: ["model.attention.slice_attention=false", "model.attention.cross_attention=false"]
+
+age_baseline: false
+reference: hier_BCA          # Δ = full proposed model − each other model (with 95 % bootstrap CI)
+bootstrap: 2000

@@ -1,0 +1,5 @@
+﻿Grupo,Representacao,Exames_OD,Exames_OS,"r(OD, OS: none)","r(OD, OS: left–right flip)","r(OD, OS: up–down flip)","r(OD, OS: 180° rotation)"
+3mm,OCT(FULL),101,98,0.829,0.828,0.985,0.977
+3mm,OCTA(FULL),101,98,0.814,0.802,0.944,0.925
+6mm,OCT(FULL),179,121,-0.258,-0.402,0.98,0.829
+6mm,OCTA(FULL),179,121,0.302,0.2,0.933,0.819

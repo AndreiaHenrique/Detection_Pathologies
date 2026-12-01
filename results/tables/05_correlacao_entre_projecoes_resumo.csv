@@ -1,0 +1,9 @@
+﻿Tipo_de_par,Grupo,Pares,P25,Mediana,P75
+OCTA–OCTA (different slabs),3mm,597.0,0.706,0.755,0.804
+OCTA–OCTA (different slabs),6mm,900.0,0.624,0.692,0.751
+OCT–OCT (different slabs),3mm,597.0,0.106,0.456,0.671
+OCT–OCT (different slabs),6mm,900.0,0.28,0.549,0.706
+OCT–OCTA (different slabs),3mm,1194.0,-0.264,0.091,0.33
+OCT–OCTA (different slabs),6mm,1800.0,-0.075,0.096,0.285
+OCT–OCTA (same slab),3mm,597.0,-0.26,0.237,0.403
+OCT–OCTA (same slab),6mm,900.0,-0.008,0.278,0.411

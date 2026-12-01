@@ -1,0 +1,10 @@
+,importance
+train.weight_decay,0.2878236370310129
+train.label_smoothing,0.2659685977930391
+train.lr,0.14464673718675522
+model.attention.dropout,0.14284364766018218
+model.dropout,0.09641385146346902
+train.new_modules_lr_mult,0.039105023992197945
+init,0.02300875194625063
+model.attention.dim,0.00018975292709309008
+train.freeze_encoders_epochs,0.0

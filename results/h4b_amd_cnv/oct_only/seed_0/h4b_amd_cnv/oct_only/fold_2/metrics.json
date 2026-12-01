@@ -1,0 +1,38 @@
+{
+  "accuracy": 0.75,
+  "balanced_accuracy": 0.6926406926406927,
+  "macro_f1": 0.7222222222222223,
+  "weighted_f1": 0.7250000000000001,
+  "kappa": 0.5567715458276334,
+  "per_class_f1": {
+    "NORMAL": 0.8,
+    "AMD_CNV": 0.5333333333333333,
+    "DR": 0.8333333333333334
+  },
+  "auc": 0.9762723015596579,
+  "confusion_matrix": [
+    [
+      18,
+      0,
+      0
+    ],
+    [
+      7,
+      4,
+      0
+    ],
+    [
+      2,
+      0,
+      5
+    ]
+  ],
+  "fold": 2,
+  "seed": 0,
+  "norm_stats": null,
+  "best_epoch": 8,
+  "best_val_score": 1.0,
+  "n_train": 122,
+  "n_val": 22,
+  "n_test": 36
+}

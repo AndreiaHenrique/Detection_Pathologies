@@ -1,0 +1,6 @@
+# Baseline 3 — simple multimodal fusion
+# One encoder per modality; pooled features are concatenated and classified by a shared head.
+model:
+  name: late_fusion
+  modalities: ["octa_proj", "oct_bscan"]
+  fusion: concat           # concat | attention (attention = placeholder for the thesis method)

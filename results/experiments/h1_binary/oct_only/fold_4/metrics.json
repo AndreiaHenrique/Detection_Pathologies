@@ -1,0 +1,28 @@
+{
+  "accuracy": 0.8787878787878788,
+  "balanced_accuracy": 0.8789795918367347,
+  "macro_f1": 0.8787755102040816,
+  "weighted_f1": 0.8787631416202846,
+  "kappa": 0.7576499388004896,
+  "per_class_f1": {
+    "NORMAL": 0.8775510204081632,
+    "PATHOLOGICAL": 0.88
+  },
+  "auc": 0.9285714285714285,
+  "confusion_matrix": [
+    [
+      43,
+      7
+    ],
+    [
+      5,
+      44
+    ]
+  ],
+  "fold": 4,
+  "best_epoch": 3,
+  "best_val_score": 0.9499861072520144,
+  "n_train": 340,
+  "n_val": 60,
+  "n_test": 99
+}

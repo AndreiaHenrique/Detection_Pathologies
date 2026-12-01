@@ -1,0 +1,12 @@
+﻿Disease,Grupo,Exames,Exames_com_todas_as_representacoes
+AMD,3mm,6,6
+AMD,6mm,43,43
+CNV,3mm,5,5
+CNV,6mm,11,11
+CSC,6mm,14,14
+DR,3mm,29,29
+DR,6mm,35,35
+NORMAL,3mm,160,160
+NORMAL,6mm,91,91
+OTHERS,6mm,96,96
+RVO,6mm,10,10

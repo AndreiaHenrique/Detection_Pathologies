@@ -1,0 +1,16 @@
+# H1 — Binary screening: NORMAL vs. PATHOLOGICAL
+# Uses both fields of view (6mm + 3mm) to maximise sample size.
+task:
+  name: h1_binary
+  description: "NORMAL vs. any pathology (6mm + 3mm)"
+  subsets: ["6mm", "3mm"]
+  class_names: ["NORMAL", "PATHOLOGICAL"]
+  # disease label (as written in the spreadsheet) -> class name. Unlisted labels are excluded.
+  label_map:
+    NORMAL: NORMAL
+    AMD: PATHOLOGICAL
+    CNV: PATHOLOGICAL
+    DR: PATHOLOGICAL
+    CSC: PATHOLOGICAL
+    RVO: PATHOLOGICAL
+    OTHERS: PATHOLOGICAL

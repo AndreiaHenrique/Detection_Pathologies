@@ -1,0 +1,4 @@
+{
+  "modalities.oct_bscan.crop": "retina",
+  "modalities.oct_bscan_stack.crop": "retina"
+}

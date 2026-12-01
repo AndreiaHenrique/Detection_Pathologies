@@ -1,0 +1,39 @@
+# Ambiente Python e caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+docs/RELATORIO_ALTERACOES.md
+
+# Dataset (fica fora do repositório, na pasta OCTA-500 ao lado do projeto)
+OCTA-500/
+
+# Pesos dos modelos treinados (dezenas de GB; não são partilhados)
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Logs e ficheiros temporários das execuções
+logs/
+*.log
+*.tmp
+results/**/trials/
+.gradio/
+
+# Material guardado apenas localmente
+_arquivo/
+
+# Credenciais e variáveis de ambiente
+.env
+.env.*
+*.key
+
+# Sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store

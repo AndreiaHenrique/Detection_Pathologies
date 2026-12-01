@@ -1,0 +1,14 @@
+﻿Caracteristica,3mm,6mm
+Identificadores clínicos,200,300
+Exames com imagens,200,300
+Total de ficheiros BMP,122800,241800
+Representações identificadas,8,8
+Dimensões dos cortes (L × A),304 × 640,400 × 640
+Dimensões das projeções (L × A),304 × 304,400 × 400
+Modo de cor,L,L
+Formato,BMP,BMP
+Tipo de dados (amostra),uint8,uint8
+Erros na leitura dos cabeçalhos,0,0
+Cortes por sequência,304,400
+Exames com OCT e OCTA,200,300
+Exames com as seis projeções,200,300

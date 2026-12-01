@@ -1,0 +1,9 @@
+{
+  "modalities.oct_proj.flip": "none",
+  "modalities.oct_proj.size": "384",
+  "modalities.octa_proj.flip": "none",
+  "modalities.octa_proj.size": "384",
+  "model.modalities": "[octa_proj, oct_proj, oct_bscan_stack]",
+  "train.accum_steps": "2",
+  "train.batch_size": "8"
+}

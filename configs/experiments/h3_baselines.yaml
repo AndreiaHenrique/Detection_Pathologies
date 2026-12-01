@@ -1,0 +1,19 @@
+# Baselines for task H3 with the FINAL preprocessing (results/preproc_ablation/chosen_preprocessing.yaml).
+# Same 5 folds and 3 seeds for every model, so that the proposed (attention) model can later be compared
+# with exactly the same protocol.
+name: h3_baselines
+task: h3_multiclass
+seeds: [0, 1, 2]
+preprocessing: results/preproc_ablation/chosen_preprocessing.yaml
+
+models:
+  octa_only:                  # OCTA en-face projections only
+    overrides: ["model.modalities=[octa_proj]"]
+  oct_only:                   # OCT only: en-face projections + 7 spread B-scans (two OCT branches, concatenated)
+    overrides: ["model.modalities=[oct_proj, oct_bscan_stack]"]
+  late_fusion:                # all three branches, concatenated (reference for the proposed method)
+    overrides: ["model.modalities=[octa_proj, oct_proj, oct_bscan_stack]"]
+
+age_baseline: true            # shortcut reference: logistic regression on age only (same folds)
+reference: late_fusion        # paired bootstrap differences are computed against this model
+bootstrap: 2000

@@ -1,0 +1,19 @@
+# Proposed method: hierarchical attention fusion (src/octa500/modelacao/models/attention.py)
+#   B slice_attention : attention over the K B-scans (instead of the mean)
+#   C cross_attention : bidirectional cross-modal attention (shared 2-D positions for co-registered en-face maps)
+#   A modality_gate   : per-exam weight of each modality before combining
+model:
+  name: hierarchical
+  modalities: ["octa_proj", "oct_proj", "oct_bscan_stack"]
+  fusion: hierarchical
+  dropout: 0.3
+  attention:
+    slice_attention: true
+    cross_attention: true
+    modality_gate: true
+    shared_enface_position: true
+    dim: 128
+    heads: 4
+    dropout: 0.1
+train:
+  new_modules_lr_mult: 10    # attention/fusion modules (random init) use 10x the encoder learning rate

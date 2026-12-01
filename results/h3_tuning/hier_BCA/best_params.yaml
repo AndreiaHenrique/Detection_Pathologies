@@ -1,0 +1,14 @@
+study: hier_BCA
+trial: 23
+mean_val_macro_f1: 0.7617666311144571
+params:
+  train.lr: 0.00017085901416580764
+  train.new_modules_lr_mult: 3
+  model.attention.dim: 64
+  model.attention.dropout: 0.1860275489705918
+  model.dropout: 0.40192161167985857
+  train.weight_decay: 0.0001779851643915768
+  train.label_smoothing: 0.14016116433612089
+  init: none
+n_complete: 21
+n_pruned: 4

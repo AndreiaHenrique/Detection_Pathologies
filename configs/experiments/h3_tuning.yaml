@@ -1,0 +1,53 @@
+# Hyperparameter tuning with Optuna (task H3, final preprocessing) — protocol fixed BEFORE running.
+#
+#  * Objective: mean macro-F1 on the INNER VALIDATION split of the 5 folds (best epoch, early stopping).
+#    The test folds are never seen during tuning.
+#  * Same search space and budget for the proposed model (hier_BCA) and the same architecture without
+#    attention (hier_none) -> fair comparison (attention-specific parameters only exist for hier_BCA).
+#  * TPE sampler (fixed seed) + median pruning after each fold (needs >= 5 complete trials first).
+#  * Final evaluation: the best configuration of each study is trained with seeds 0, 1, 2 and evaluated on the
+#    test folds ONCE, then compared with the baselines and the untuned models (95 % bootstrap CIs).
+name: h3_tuning
+task: h3_multiclass
+preprocessing: results/preproc_ablation/chosen_preprocessing.yaml
+tuning_seed: 0                  # train.seed used during tuning
+final_seeds: [0, 1, 2]
+sampler_seed: 42
+n_trials: 25                    # per study (completed + pruned); resumable
+fixed_overrides:                # shorter schedule: best epochs were ~11-14 of 40
+  - train.epochs=25
+  - train.early_stopping_patience=6
+  - output.save_checkpoints=false
+
+# Two-stage option: encoders initialised from the late-fusion model of the SAME fold and seed
+# (trained in the preprocessing ablation on the same training exams -> no leakage).
+init_checkpoint: "results/preproc_ablation/runs/{hash}/seed_{{seed}}/h3_multiclass/late_fusion/fold_{{fold}}/best.pt"
+
+studies:
+  hier_BCA:
+    base_model: hierarchical
+    overrides: []
+  hier_none:
+    base_model: hierarchical
+    overrides: ["model.attention.slice_attention=false", "model.attention.cross_attention=false",
+                "model.attention.modality_gate=false"]
+
+search_space:                   # name: [type, ...]; `only` restricts a parameter to some studies
+  train.lr:                    {type: float, low: 3.0e-5, high: 3.0e-4, log: true}
+  train.new_modules_lr_mult:   {type: categorical, choices: [1, 3, 10]}
+  model.attention.dim:         {type: categorical, choices: [64, 128]}
+  model.attention.dropout:     {type: float, low: 0.1, high: 0.5, only: [hier_BCA]}
+  model.dropout:               {type: float, low: 0.2, high: 0.6}
+  train.weight_decay:          {type: float, low: 1.0e-5, high: 1.0e-2, log: true}
+  train.label_smoothing:       {type: float, low: 0.0, high: 0.2}
+  init:                        {type: categorical, choices: [none, late_fusion]}
+  train.freeze_encoders_epochs: {type: categorical, choices: [0, 5], only_if: {init: late_fusion}}
+
+# Comparison after the final evaluation (models re-used from the earlier experiments are not retrained).
+compare_with:
+  oct_only: configs/experiments/h3_baselines.yaml
+  late_fusion: configs/experiments/h3_baselines.yaml
+  hier_none: configs/experiments/h3_attention.yaml
+  hier_BCA: configs/experiments/h3_attention.yaml
+reference: hier_BCA_tuned
+bootstrap: 2000

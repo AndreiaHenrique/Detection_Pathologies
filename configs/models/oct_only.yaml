@@ -1,0 +1,5 @@
+# Baseline 2 — unimodal OCT (central B-scans)
+model:
+  name: oct_only
+  modalities: ["oct_bscan"]
+  fusion: none

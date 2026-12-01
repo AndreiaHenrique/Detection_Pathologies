@@ -1,0 +1,18 @@
+# H2 — Multiclass with clinically grouped classes
+# Grouping to be validated with the supervisors:
+#   AMD + CNV  -> macular degeneration spectrum (CNV is the neovascular form of AMD)
+#   CSC + RVO  -> other retinal vascular / exudative diseases (small classes merged)
+# OTHERS is excluded (heterogeneous). 6mm only by default; add "3mm" to `subsets`
+# to also use the 3 mm scans (they only contain NORMAL / AMD / CNV / DR).
+task:
+  name: h2_grouped
+  description: "NORMAL / AMD+CNV / DR / CSC+RVO (6mm)"
+  subsets: ["6mm"]
+  class_names: ["NORMAL", "AMD_CNV", "DR", "CSC_RVO"]
+  label_map:
+    NORMAL: NORMAL
+    AMD: AMD_CNV
+    CNV: AMD_CNV
+    DR: DR
+    CSC: CSC_RVO
+    RVO: CSC_RVO

@@ -1,0 +1,52 @@
+{
+  "task": "h4b_amd_cnv",
+  "model": "late_fusion",
+  "n_folds": 5,
+  "accuracy_mean": 0.861111111111111,
+  "accuracy_std": 0.07027283689263063,
+  "balanced_accuracy_mean": 0.8324579124579126,
+  "balanced_accuracy_std": 0.10728906261870315,
+  "macro_f1_mean": 0.8457434125082184,
+  "macro_f1_std": 0.09231259270415866,
+  "weighted_f1_mean": 0.850794494216213,
+  "weighted_f1_std": 0.07891272570833667,
+  "kappa_mean": 0.7601499447118323,
+  "kappa_std": 0.1270291579769725,
+  "auc_mean": 0.9733717638988626,
+  "auc_std": 0.03022822712905132,
+  "pooled": {
+    "accuracy": 0.8611111111111112,
+    "balanced_accuracy": 0.8322615655948988,
+    "macro_f1": 0.8598624262658721,
+    "weighted_f1": 0.8597810164452903,
+    "kappa": 0.765820149875104,
+    "per_class_f1": {
+      "NORMAL": 0.8743718592964824,
+      "AMD_CNV": 0.8163265306122449,
+      "DR": 0.8888888888888888
+    },
+    "auc": 0.9662626338870114,
+    "confusion_matrix": [
+      [
+        87,
+        4,
+        0
+      ],
+      [
+        14,
+        40,
+        0
+      ],
+      [
+        7,
+        0,
+        28
+      ]
+    ]
+  },
+  "class_distribution": {
+    "NORMAL": 91,
+    "AMD_CNV": 54,
+    "DR": 35
+  }
+}

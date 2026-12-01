@@ -1,0 +1,14 @@
+task: h3_multiclass
+overrides:
+- data.align_os_to_od=false
+- modalities.oct_proj.size=384
+- modalities.octa_proj.size=384
+- model.modalities=[octa_proj, oct_proj, oct_bscan_stack]
+- train.accum_steps=2
+- train.batch_size=8
+stages:
+  1_bscan_crop: full_depth
+  2_oct_representation: B4_projections_and_bscans
+  3_projection_resolution: px384
+  4_normalization: imagenet
+  5_laterality_and_flip: no_align_vertical_flip

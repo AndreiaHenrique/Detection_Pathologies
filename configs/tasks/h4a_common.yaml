@@ -1,0 +1,12 @@
+# H4a — only the classes with enough exams: NORMAL / AMD / DR (6mm).
+# Motivation (docs/04_TAREFA_H4.md): in H3 the rare classes (CNV 11, CSC 14, RVO 10) cost ~5 F1 points to the
+# common classes and make the results unstable. Same classes as MultiModalNet (OCTA-500, UBMK 2025).
+task:
+  name: h4a_common
+  description: "NORMAL / AMD / DR (6mm)"
+  subsets: ["6mm"]
+  class_names: ["NORMAL", "AMD", "DR"]
+  label_map:
+    NORMAL: NORMAL
+    AMD: AMD
+    DR: DR

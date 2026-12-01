@@ -1,0 +1,89 @@
+data:
+  root: C:\Users\sofia\Desktop\OCTA-500
+  manifest: C:\Users\sofia\Desktop\tese-octa500\results\tables\dataset_OCTA500_organizado.csv
+  exclude_ids:
+  - 10388
+  image_size: 224
+  normalization: imagenet
+  num_workers: 0
+  align_os_to_od: false
+modalities:
+  octa_proj:
+    type: projection
+    channels:
+    - OCTA(FULL)
+    - OCTA(ILM_OPL)
+    - OCTA(OPL_BM)
+    flip: vertical
+    size: 384
+  oct_proj:
+    type: projection
+    channels:
+    - OCT(FULL)
+    - OCT(ILM_OPL)
+    - OCT(OPL_BM)
+    flip: vertical
+    size: 384
+  oct_bscan:
+    type: bscan
+    sequence: OCT
+    offsets:
+    - -5
+    - 0
+    - 5
+    flip: none
+    crop: none
+    crop_height: 400
+  oct_bscan_stack:
+    type: bscan_stack
+    sequence: OCT
+    n_slices: 7
+    span:
+    - 0.1
+    - 0.9
+    neighbour_offset: 2
+    flip: none
+    crop: none
+    crop_height: 400
+cv:
+  n_folds: 5
+  val_fraction: 0.15
+  seed: 42
+train:
+  backbone: resnet18
+  pretrained: true
+  epochs: 40
+  batch_size: 8
+  lr: 0.0001
+  weight_decay: 0.0001
+  class_weighted_loss: true
+  early_stopping_patience: 8
+  seed: 2
+  amp: true
+  accum_steps: 2
+  monitor: macro_f1
+  device: auto
+  augment: true
+output:
+  results_dir: C:\Users\sofia\Desktop\tese-octa500\results\h4b_amd_cnv\octa_only\seed_2
+  splits_dir: C:\Users\sofia\Desktop\tese-octa500\results\splits
+  save_checkpoints: true
+task:
+  name: h4b_amd_cnv
+  description: NORMAL / AMD+CNV / DR (6mm)
+  subsets:
+  - 6mm
+  class_names:
+  - NORMAL
+  - AMD_CNV
+  - DR
+  label_map:
+    NORMAL: NORMAL
+    AMD: AMD_CNV
+    CNV: AMD_CNV
+    DR: DR
+model:
+  name: octa_only
+  modalities:
+  - octa_proj
+  fusion: concat

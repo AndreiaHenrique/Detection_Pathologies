@@ -1,0 +1,23 @@
+﻿N,Verificacao,Observado,Esperado,Estado
+1,Ficheiros BMP no disco,364600,364600,OK
+1,Linhas do manifesto,364600,364600,OK
+2,Ficheiros BMP não classificados,0,0,OK
+3,IDs nas imagens sem metadados,0,0,OK
+4,IDs nos metadados sem imagens,0,0,OK
+4,IDs distintos no manifesto,500,500,OK
+4,IDs presentes em mais de um grupo,0,0,OK
+5,3mm: exames com 304 cortes OCT e 304 OCTA,200,200,OK
+5,3mm: exames com 614 imagens no total,200,200,OK
+5,6mm: exames com 400 cortes OCT e 400 OCTA,300,300,OK
+5,6mm: exames com 806 imagens no total,300,300,OK
+5,Representações distintas,8,8,OK
+6,Sequências com cortes contíguos 1..N,1000,1000,OK
+6,Cortes OCT sem corte OCTA homólogo (ou vice-versa),0,0,OK
+7,Exames com as seis projeções (1 imagem cada),500,500,OK
+8,Caminhos duplicados,0,0,OK
+8,"Entradas duplicadas (grupo, ID, representação, corte)",0,0,OK
+9,Imagens sem diagnóstico,0,0,OK
+9,IDs com mais de um diagnóstico no manifesto,0,0,OK
+9,IDs com diagnóstico diferente dos metadados,0,0,OK
+10,Caminhos ausentes de uma nova listagem do disco,0,0,OK
+10,Caminhos inexistentes na verificação direta (amostra de 3000),0,0,OK

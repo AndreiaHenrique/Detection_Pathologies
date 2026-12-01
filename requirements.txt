@@ -1,0 +1,14 @@
+numpy
+pandas
+openpyxl       
+matplotlib
+seaborn
+Pillow
+tqdm
+jupyterlab
+ipykernel
+opencv-python
+tifffile
+scikit-image
+scipy
+h5py
